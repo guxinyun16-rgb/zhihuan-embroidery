@@ -24,4 +24,5 @@ body:has(.pdf-cover)::before,body:has(.pdf-cover)::after,body:has(.pdf-cover) .s
 .cover-fallback h1{font-family:'Songti SC','STSong','Noto Serif SC','SimSun',serif;font-size:clamp(52px,8.5vw,110px);font-weight:400;letter-spacing:.16em;text-indent:.16em;margin:22px 0 16px}
 .cover-fallback p{color:#a9b7ad;font-size:14px;line-height:2;max-width:460px;margin:0 auto 30px}
 .cover-fallback .btn{font-size:14px;padding:14px 34px}
+.pdf-cover.cover-has-art .cover-fallback{display:none}
 @media(max-width:700px){.pdf-cover .cover-fallback{padding:6vw}.cover-fallback h1{font-size:clamp(44px,13vw,72px)}.cover-fallback p{font-size:13px}}
