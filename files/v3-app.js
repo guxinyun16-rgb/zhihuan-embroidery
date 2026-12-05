@@ -1,5 +1,5 @@
 /* Verbatim motif image assets supplied by the designer; no synthetic motif SVGs. */
-const motifFiles={scroll:'/assets/motifs/motif-scroll.png',geometry:'/assets/motifs/motif-geometry.png',butterfly:'/assets/motifs/motif-butterfly.png',floral01:'/assets/motifs/7_00.png',floral02:'/assets/motifs/8_00.png',floral03:'/assets/motifs/5_00.png',geometric01:'/assets/motifs/40.png',floral04:'/assets/motifs/6_1_.png',floral05:'/assets/motifs/29.png',floral06:'/assets/motifs/4_2_.png',geometric02:'/assets/motifs/41.png',floral07:'/assets/motifs/2_8_.png',floral08:'/assets/motifs/8.png',geometric03:'/assets/motifs/10_1_.png',floral09:'/assets/motifs/37.png',bird01:'/assets/motifs/36.png'};
+const motifFiles={scroll:'assets/motifs/motif-scroll.png',geometry:'assets/motifs/motif-geometry.png',butterfly:'assets/motifs/motif-butterfly.png',floral01:'assets/motifs/7_00.png',floral02:'assets/motifs/8_00.png',floral03:'assets/motifs/5_00.png',geometric01:'assets/motifs/40.png',floral04:'assets/motifs/6_1_.png',floral05:'assets/motifs/29.png',floral06:'assets/motifs/4_2_.png',geometric02:'assets/motifs/41.png',floral07:'assets/motifs/2_8_.png',floral08:'assets/motifs/8.png',geometric03:'assets/motifs/10_1_.png',floral09:'assets/motifs/37.png',bird01:'assets/motifs/36.png'};
 const sourceMotifs=[
   {id:'scroll',name:'卷草纹',en:'SCROLL PATTERN',desc:'由连续卷曲的植物线条构成，适合观察旋转、镜像、二方连续与四方连续的形式关系。',form:'卷曲线条、枝叶延展与方向性结构',context:'创作时注意母题的完整轮廓和重复节奏；文化解释应以原件来源资料为准。',source:'用户提供的原版卷草纹图像'},
   {id:'geometry',name:'几何纹',en:'GEOMETRIC PATTERN',desc:'以菱形和十字式组织形成有节奏的几何单元，可尝试米字、中心对称等编排。',form:'菱形骨架、交叉结构与重复组合',context:'几何纹样的形态与象征意义不能简单等同，建议记录编排方式及来源。',source:'用户提供的几何纹图像'},
@@ -10,8 +10,8 @@ const sourceMotifs=[
 ];
 sourceMotifs[0].category='花卉';sourceMotifs[1].category='几何';sourceMotifs[2].category='动物';
 motifs.splice(0,motifs.length,...sourceMotifs);
-themes[0].motif='butterfly';themes[1].motif='scroll';themes[2].motif='geometry';
-Object.assign(motifPhotos,Object.fromEntries(Object.entries(motifFiles).map(([id,path])=>[id,path.replace('/assets/','')])));
+themes[0].motif='butterfly';themes[1].motif='floral02';themes[2].motif='geometry';
+const motifPhotos=Object.fromEntries(Object.entries(motifFiles).map(([id,path])=>[id,path.replace('/assets/','')]));
 if(!motifs.some(m=>m.id===state.motif))state.motif='scroll';
 state.placed=state.placed.filter(p=>motifFiles[p.id]);
 state.layout=state.layout||'free';state.product=state.product||'clothing';
@@ -39,8 +39,8 @@ function v3Enhance(){
     const hero=document.querySelector('.hero');if(hero)hero.innerHTML=`<div class="pdf-cover" role="img" aria-label="智焕绣纹数字绷架工作台封面，来自用户上传的 PDF 原稿"><div class="cover-fallback"><div class="cf-inner"><span class="cf-eyebrow">DIGITAL MIAO EMBROIDERY · CO-CREATION</span><h1>智焕绣纹</h1><p>探索苗绣传统纹样，在数字绣房中完成共创、文化判断与学习记录。</p><button class="btn primary" onclick="go('theme')">开始探索</button></div></div><nav class="cover-home-nav"><button title="开始探索" aria-label="开始探索" onclick="go('theme')"></button><button title="文化资料" aria-label="文化资料" onclick="go('explore')"></button><button title="我的绣房" aria-label="我的绣房" onclick="go('create')"></button><button title="产品应用" aria-label="产品应用" onclick="go('product')"></button><button title="学习记录" aria-label="学习记录" onclick="go('result')"></button></nav><button class="cover-start-hit" onclick="go('theme')" aria-label="开始体验智焕绣纹">开始</button></div>`;const coverArt=new Image();coverArt.onload=()=>{const c=document.querySelector('.pdf-cover');if(c)c.classList.add('cover-has-art')};coverArt.src='assets/reference/start-screen.webp';
   }
   if(state.screen==='home')document.querySelector('.pdf-cover')?.removeAttribute('role');
-  if(state.screen==='theme')document.querySelectorAll('.theme-card .art img').forEach((img,i)=>img.src=motifImage(themes[i].motif));
-  if(['create','explore'].includes(state.screen))document.querySelectorAll('.motif-list .motif img').forEach((img,i)=>img.src=motifImage(motifs[i].id));
+  if(state.screen==='theme')document.querySelectorAll('.theme-card').forEach((card,i)=>{const img=card.querySelector('.art img'),t=themes[i];if(img&&t)img.src=motifImage(t.motif)});
+  if(['create','explore'].includes(state.screen))document.querySelectorAll('.motif-list .motif').forEach((card,i)=>{const img=card.querySelector('img'),m=motifs[i];if(img&&m)img.src=motifImage(m.id)});
   if(state.screen==='explore'){const img=document.querySelector('.large-motif img');if(img)img.src=motifImage(state.motif)}
   if(state.screen==='create'){
     const wrap=document.querySelector('.canvas-wrap');if(wrap){const options=layoutOptions.map(o=>`<button class="${state.layout===o.id?'active':''}" onclick="setLayout('${o.id}')">${o.name}</button>`).join('');wrap.querySelector('.canvashead')?.insertAdjacentHTML('afterend',`<div class="layout-controls">${options}</div>`);wrap.querySelector('#canvas')?.insertAdjacentHTML('afterbegin',guideSVG());wrap.querySelector('#canvas')?.insertAdjacentHTML('afterend',`<div class="layout-note">${layoutOptions.find(x=>x.id===state.layout).note}</div><button class="btn small" onclick="applyLayout()">按所选骨架智能排布 ↗</button>`)}
